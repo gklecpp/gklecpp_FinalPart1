@@ -1,6 +1,83 @@
-# Online Shopping System — initial implementation
-Java 21 / Maven / JUnit 5. Open pom.xml as a Maven project in IntelliJ. Run app.ConsoleMenu or run `mvn test` to execute tests. Console options are printed on startup. Payments and refunds are simulated; no actual money is collected. Inventory and orders are in memory, with one local user and no authentication. Administrator operations share the same console.
+# CS 5800 Final Project – Part 1
+## Online Shopping System
 
-Patterns: Singleton (InventoryManager), Factory Method (PaymentFactory and concrete factories), Builder (Order.Builder), Strategy (DiscountStrategy), Observer (OrderObserver), Command (CartCommand), State (OrderState).
+**Author:** Grace Le
 
-This is the initial baseline, not the refactored submission. Suggested next refactor: separate console display from inventory, use exact monetary arithmetic, split menu handling and inject dependencies. Record actual changes after making them. Tests are starter tests; expand as needed. See docs for prompt log and planned requirements.
+### Project Context
+
+The Online Shopping System is a monolithic Java application that allows customers to browse products, manage their shopping carts, apply discounts, make simulated payments, and track orders. Store administrators can also restock inventory and update order statuses.
+
+### Requirements and Use Cases
+
+- Browse available products.
+- Add, remove, and undo cart modifications.
+- Calculate totals and apply discounts.
+- Select payment methods and place orders.
+- Track, ship, deliver, and cancel orders.
+- Manage inventory and prevent purchases with insufficient stock.
+
+The application is designed to be maintainable, extensible, reliable, and easy to use.
+
+### Architecture
+
+The application uses a monolithic architecture in which all components run within a single Java process.
+
+- **Presentation Layer:** Handles console menus and user input.
+- **Business Logic Layer:** Handles cart operations, discounts, payments, and orders.
+- **Data Layer:** Manages inventory and stores orders in memory.
+
+The UML and architecture diagrams are located in the `docs/uml` directory.
+
+### Design Patterns
+
+| Pattern | Implementation | Purpose |
+|---|---|---|
+| Singleton | InventoryManager | Maintains one shared inventory instance. |
+| Factory Method | PaymentFactory | Creates different payment processors. |
+| Builder | Order.Builder | Simplifies order construction. |
+| Strategy | DiscountStrategy | Supports different discount calculations. |
+| Observer | OrderObserver | Notifies customers of order status changes. |
+| Command | CartCommand | Supports cart modifications and undo operations. |
+| State | OrderState | Controls valid order status transitions. |
+
+### Refactoring
+
+Three major refactoring changes were implemented after generating the initial application.
+
+1. **CheckoutService:** Extracted smaller methods from the checkout method to improve readability and maintainability.
+2. **Main and ConsoleMenu:** Separated application startup from console interaction to improve separation of responsibilities.
+3. **InventoryManager:** Moved product display functionality into ConsoleMenu to separate inventory management from presentation.
+
+All seven design patterns were preserved during refactoring.
+
+### Application Flow
+
+The customer selects products and adds them to the shopping cart. During checkout, the system validates inventory, calculates the discounted total, creates a payment processor, and constructs an order. After successful payment, inventory is updated, the cart is cleared, and the customer receives an order notification.
+
+### Testing
+
+| Test Type | Passed | Failed |
+|---|---:|---:|
+| Unit Tests | 7 | 0 |
+| Acceptance Tests | 3 | 0 |
+| Total | 10 | 0 |
+
+All ten tests passed before and after each refactoring change. Manual console testing also verified cart operations, undo functionality, product browsing, and inventory restocking.
+
+### Setup Instructions
+
+1. Clone the GitHub repository.
+2. Open the project in IntelliJ IDEA.
+3. Configure Java 21 and load Maven dependencies.
+4. Run `src/main/java/app/Main.java`.
+5. Run the tests under `src/test/java`.
+
+Payments are simulated, and application data is stored in memory.
+
+### AI Assistance
+
+ChatGPT was used to assist with application design, implementation, testing, refactoring, and documentation. The development prompts are documented in `docs/ai-prompts.md`.
+
+### GitHub Repository
+
+https://github.com/gklecpp/gklecpp_FinalPart1
