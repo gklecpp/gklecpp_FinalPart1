@@ -2,16 +2,25 @@ package inventory;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import model.Product;
 
 /**
- * Singleton: one shared inventory instance for the entire application.
+ * Singleton: one shared inventory instance
+ * for the entire application.
  */
 public final class InventoryManager {
-    private static final InventoryManager INSTANCE = new InventoryManager();
-    private final Map<Integer, Product> products = new LinkedHashMap<>();
-    private final Map<Integer, Integer> stock = new HashMap<>();
+
+    private static final InventoryManager INSTANCE =
+            new InventoryManager();
+
+    private final Map<Integer, Product> products =
+            new LinkedHashMap<>();
+
+    private final Map<Integer, Integer> stock =
+            new HashMap<>();
+
     private InventoryManager() {
     }
 
@@ -23,6 +32,7 @@ public final class InventoryManager {
         if (n < 0) {
             throw new IllegalArgumentException("Negative stock");
         }
+
         products.put(p.id(), p);
         stock.put(p.id(), n);
     }
@@ -39,6 +49,7 @@ public final class InventoryManager {
         if (n <= 0 || getStock(id) < n) {
             return false;
         }
+
         stock.put(id, getStock(id) - n);
         return true;
     }
@@ -47,10 +58,11 @@ public final class InventoryManager {
         if (!products.containsKey(id) || n <= 0) {
             throw new IllegalArgumentException("Invalid restock");
         }
+
         stock.put(id, Math.addExact(getStock(id), n));
     }
 
-    public void displayProducts() {
-        products.values().forEach(p -> System.out.printf("%d. %s $%.2f | stock %d%n", p.id(), p.name(), p.price(), getStock(p.id())));
+    public List<Product> getProducts() {
+        return List.copyOf(products.values());
     }
 }
