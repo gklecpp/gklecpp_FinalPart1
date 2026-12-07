@@ -78,7 +78,7 @@ Payments are simulated, and application data is stored in memory.
 
 ChatGPT was used to assist with generating the initial code, suggesting design patterns, and providing refactoring recommendations. I organized the project, integrated the code, implemented changes, resolved errors, and performed unit, acceptance, and manual testing to verify the application's functionality.
 
-AI was also used as a reference when creating UML diagrams and troubleshooting implementation issues.
+AI was also used as a reference when creating UML diagrams and troubleshooting implementation issues.     
 
 ### GitHub Repository
 
